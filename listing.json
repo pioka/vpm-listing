@@ -1,0 +1,11 @@
+{
+  "name": "pioka VPM Listing",
+  "id": "io.github.pioka.vpm-listing",
+  "author": "pioka",
+  "description": "VPM listing for pioka's VRChat packages.",
+  "repositories": [
+    "pioka/uzumorizer",
+    "pioka/material-lock-tool",
+    "pioka/shader-prop-overrider"
+  ]
+}

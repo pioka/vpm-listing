@@ -7,7 +7,6 @@ LISTING_NAME="$(jq -r '.name' listing.json)"
 LISTING_ID="$(jq -r '.id' listing.json)"
 LISTING_AUTHOR="$(jq -r '.author' listing.json)"
 LISTING_DESCRIPTION="$(jq -r '.description // ""' listing.json | sed 's/"/\&quot;/g')"
-# 公開対象リポジトリ（owner/repo）。pushd 後は listing.json を参照できないため先に読む。
 LISTING_REPOSITORIES="$(jq -r '.repositories[]' listing.json)"
 
 rm -rf public && mkdir public
@@ -59,13 +58,6 @@ fi
 
 echo "$vpm_json" > vpm.json
 
-# index.html: 収録パッケージ一覧の行を生成（各パッケージの最新バージョンを表示）
-package_rows="$(echo "$vpm_json" | jq -r '
-  .packages | to_entries[]
-  | (.value.versions | to_entries | sort_by(.key | split(".") | map(tonumber? // 0)) | last) as $latest
-  | "      <tr><td>\($latest.value.displayName // .key)</td><td>\($latest.key)</td></tr>"
-')"
-
 cat > index.html <<HTML
 <!DOCTYPE html>
 <html lang="en">
@@ -84,9 +76,6 @@ cat > index.html <<HTML
         <td>${GH_PAGES_BASE_URL}/vpm.json</td>
         <td><a href="vcc://vpm/addRepo?url=${GH_PAGES_BASE_URL}/vpm.json">[Add to VCC]</a></td>
       </tr>
-    </table>
-    <table>
-${package_rows}
     </table>
   </main>
 </body>

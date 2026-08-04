@@ -7,6 +7,6 @@
     "pioka/uzumorizer",
     "pioka/material-lock-tool",
     "pioka/shader-prop-overrider",
-    "pioka/generic-pbr-like-preset-liltoon"
+    "pioka/half-lambert-presets-liltoon"
   ]
 }
